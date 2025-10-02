@@ -1,0 +1,44 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: darkgreen;
+    margin-bottom: 30px;
+}
+
+.diseases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.disease-card {
+    background-color: #ffffff;
+    border: 2px solid #4caf50;
+    border-radius: 10px;
+    padding: 15px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.disease-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.disease-card h2 {
+    color: #2e7d32;
+}
+
+.disease-card p {
+    text-align: justify;
+    line-height: 1.6;
+    margin-top: 10px;
+}

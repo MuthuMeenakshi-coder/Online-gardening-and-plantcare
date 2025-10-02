@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="students.xsl"?>
+
+<students xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="students.xsd">
+    <student>
+        <name>John Doe</name>
+        <rollNumber>101</rollNumber>
+        <department>Computer Science</department>
+        <yearOfStudy>3</yearOfStudy>
+        <email>john.doe@example.com</email>
+        <contactNumber>9876543210</contactNumber>
+    </student>
+    <student>
+        <name>Jane Smith</name>
+        <rollNumber>102</rollNumber>
+        <department>Electronics</department>
+        <yearOfStudy>2</yearOfStudy>
+        <email>jane.smith@example.com</email>
+        <contactNumber>9123456780</contactNumber>
+    </student>
+</students>

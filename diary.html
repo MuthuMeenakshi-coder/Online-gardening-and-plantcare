@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Plant Diary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    body {
+        background: url(https://i.pinimg.com/736x/e5/f7/f1/e5f7f19312ee71cd99b18f8b9fc66ba5.jpg)no-repeat center center/cover;
+      background-attachment: fixed;
+      margin: 0;
+      color: #fff;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header, footer {
+    font-family: "Playwrite IN", serif;  
+
+      background: rgba(101, 78, 163, 0.85);
+      padding: 15px 30px;
+      text-align: center;
+      width: 100%;
+      color: rgb(0, 0, 0);
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    h2 {
+      color: #0a0a0a;
+    }
+
+    .plant-diary {
+      background-color: rgba(255, 255, 255, 0.758);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 40px auto;
+      width: 90%;
+      max-width: 700px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgb(185, 155, 225);
+      color: rgb(19, 3, 3);
+    }
+
+    textarea {
+      height: 80px;
+      resize: none;
+    }
+
+    form button {
+      background-color: #b290e6;
+      border: none;
+      padding: 10px 20px;
+      color: rgb(11, 10, 10);
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #5e4785;
+    }
+
+    #searchBar {
+      width: 100%;
+      padding: 10px;
+      margin: 20px 0;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.284);
+      color: rgb(9, 9, 9);
+    }
+
+    .entry {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      margin-top: 15px;
+      border-radius: 15px;
+      color: rgb(10, 10, 10);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .entry img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .entry h4 {
+      margin: 5px 0;
+      color: #060606;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🌿 Welcome to My Gardening Diary</header>
+
+  <div class="plant-diary">
+    <h2>📔 My Plant Diary</h2>
+    <form id="diaryForm">
+      <input type="text" id="plantName" placeholder="Plant Name" required>
+      <input type="date" id="plantDate" required>
+
+      <select id="plantType">
+        <option value="Flower">🌸 Flower</option>
+        <option value="Vegetable">🥕 Vegetable</option>
+        <option value="Herb">🌿 Herb</option>
+        <option value="Tree">🌳 Tree</option>
+      </select>
+
+      <select id="plantStage">
+        <option value="Seed">🌱 Seed</option>
+        <option value="Sprout">🌿 Sprout</option>
+        <option value="Growing">🌾 Growing</option>
+        <option value="Bloomed">🌼 Bloomed</option>
+      </select>
+
+      <input type="url" id="plantImage" placeholder="Image URL (optional)">
+      <textarea id="plantNotes" placeholder="Write your notes..." required></textarea>
+      <button type="submit">Add Entry</button>
+    </form>
+
+    <input type="text" id="searchBar" placeholder="Search by name or type..." oninput="filterDiary()"/>
+
+    <div id="diaryEntries"></div>
+  </div>
+
+  <footer>🌼 Happy Gardening! Keep Growing Your Greens 🌱</footer>
+
+  <script>
+    const diaryForm = document.getElementById('diaryForm');
+    const diaryEntries = document.getElementById('diaryEntries');
+    const searchBar = document.getElementById('searchBar');
+    let entries = [];
+
+    diaryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const entry = {
+        name: document.getElementById('plantName').value,
+        date: document.getElementById('plantDate').value,
+        type: document.getElementById('plantType').value,
+        stage: document.getElementById('plantStage').value,
+        image: document.getElementById('plantImage').value,
+        notes: document.getElementById('plantNotes').value
+      };
+
+      entries.push(entry);
+      displayEntries(entries);
+      diaryForm.reset();
+    });
+
+    function displayEntries(data) {
+      diaryEntries.innerHTML = '';
+      data.forEach((entry, index) => {
+        diaryEntries.innerHTML += `
+          <div class="entry">
+            ${entry.image ? `<img src="${entry.image}" alt="Plant Image" />` : ''}
+            <h4>${entry.name} (${entry.type}) - ${entry.stage}</h4>
+            <p><strong>Date:</strong> ${entry.date}</p>
+            <p><strong>Notes:</strong> ${entry.notes}</p>
+          </div>
+        `;
+      });
+    }
+
+    function filterDiary() {
+      const search = searchBar.value.toLowerCase();
+      const filtered = entries.filter(entry =>
+        entry.name.toLowerCase().includes(search) ||
+        entry.type.toLowerCase().includes(search)
+      );
+      displayEntries(filtered);
+    }
+  </script>
+
+</body>
+</html>

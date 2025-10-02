@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardening Resource Center</title>
+    <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+     
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+        body {
+            font-family: 'Arial', sans-serif;
+            
+            background: url(https://img.freepik.com/free-photo/top-view-paper-woman-sitting-notebook_23-2149001154.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;
+            color: #333;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .header {
+            font-family: "Playwrite IN", serif;  
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bolder;
+            padding: 100px;
+            color: white;
+        }
+
+       
+
+        /* Resource Grid */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 10%;
+        }
+
+        .card {
+            background: rgba(224, 178, 244, 0.992);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            color: #2c3e50;
+        }
+
+        .card a {
+            display: block;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Accordion Sections */
+        .accordion {
+            max-width: 80%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .accordion-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            padding: 15px;
+            cursor: pointer;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            background: #eef5ff;
+        }
+
+        .accordion-item h3 {
+            margin: 0;
+        }
+
+        .accordion-content {
+            display: none;
+            padding-top: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: transparent;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Gardening Resource Center</div>
+
+    <!-- Search Bar -->
+    
+
+    <!-- Gardening Topics Accordion -->
+    <div class="accordion">
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+            <h3>🌱 Soil & Fertilizers</h3>
+            <div class="accordion-content">
+                Learn about different soil types and organic fertilizers to enhance plant growth.
+            </div>
+        </div>
+
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+            <h3>💦 Watering Techniques</h3>
+            <div class="accordion-content">
+                Find out the best watering methods and schedules for various plants.
+            </div>
+        </div>
+
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+            <h3>☀️ Sunlight & Climate</h3>
+            <div class="accordion-content">
+                Understand the optimal light conditions for plant growth.
+            </div>
+        </div>
+
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+            <h3>🐞 Pest Control</h3>
+            <div class="accordion-content">
+                Discover safe and effective ways to protect plants from pests.
+            </div>
+        </div>
+    </div>
+
+    <!-- Gardening Resources Grid -->
+    <div class="container" id="resource-list">
+        <div class="card">
+            <h3>Gardening Know How</h3>
+            <p>Expert articles on plant care and fertilizers.</p>
+            <a href="https://www.gardeningknowhow.com/" target="_blank">Visit Site</a>
+        </div>
+
+        <div class="card">
+            <h3>RHS Gardening Advice</h3>
+            <p>Royal Horticultural Society's guide to gardening.</p>
+            <a href="https://www.rhs.org.uk/" target="_blank">Visit Site</a>
+        </div>
+
+        <div class="card">
+            <h3>USDA Organic Farming</h3>
+            <p>Organic gardening and farming resources.</p>
+            <a href="https://www.nal.usda.gov/afsic/organic-production" target="_blank">Visit Site</a>
+        </div>
+
+        <div class="card">
+            <h3>Garden Answer (YouTube)</h3>
+            <p>Popular gardening tutorials and DIY tips.</p>
+            <a href="https://www.youtube.com/c/GardenAnswer" target="_blank">Visit Site</a>
+        </div>
+
+        <div class="card">
+            <h3>Gardener’s Supply</h3>
+            <p>Step-by-step gardening guides.</p>
+            <a href="https://www.gardeners.com/how-to/" target="_blank">Visit Site</a>
+        </div>
+
+        <div class="card">
+            <h3>Better Homes & Gardens</h3>
+            <p>DIY gardening projects and home landscaping.</p>
+            <a href="https://www.bhg.com/gardening/" target="_blank">Visit Site</a>
+        </div>
+    </div>
+
+    <div class="footer">© 2025 Gardening Resource Center</div>
+
+    <script>
+        function toggleAccordion(element) {
+            let content = element.querySelector('.accordion-content');
+            let allContents = document.querySelectorAll('.accordion-content');
+
+            allContents.forEach(c => {
+                if (c !== content) c.style.display = "none";
+            });
+
+            content.style.display = content.style.display === "block" ? "none" : "block";
+        }
+
+        
+    </script>
+
+</body>
+</html>

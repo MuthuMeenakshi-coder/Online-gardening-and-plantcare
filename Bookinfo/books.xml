@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bookstore>
+  <book>
+    <title>Learn XML</title>
+    <author>John Doe</author>
+    <isbn>978-3-16-148410-0</isbn>
+    <publisher>TechBooks</publisher>
+    <edition>1st</edition>
+    <price>29.99</price>
+  </book>
+  <book>
+    <title>Master Java</title>
+    <author>Jane Smith</author>
+    <isbn>978-1-234-56789-7</isbn>
+    <publisher>CodePress</publisher>
+    <edition>2nd</edition>
+    <price>39.99</price>
+  </book>
+</bookstore>

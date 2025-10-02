@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Profiles - Slideshow</title>
+    <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+     
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+        body {
+            font-family: Arial, sans-serif;
+            background-attachment: fixed;
+            background: url(https://img.freepik.com/free-photo/top-view-desk-concept-with-laptop_23-2148236865.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;            
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            font-family: "Playwrite IN", serif;  
+            background-color: #691b9a26;
+            color:white;
+            text-align: center;
+            padding: 100px;
+            font-size: 3rem;
+            font-weight: bolder;
+        }
+        .slideshow-container {
+            position: relative;
+            max-width: 800px;
+            margin: 70px auto;
+            background-color:rgba(255, 255, 255, 0.481);
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .slide {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .slide img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #6a1b9a;
+        }
+        .controls {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .controls button {
+            background-color: #7b1fa2;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .footer {
+            color: #0a0a0a;
+            text-align: center;
+            padding: 20px;
+            margin-top: 130px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Our Gardening Experts</div>
+
+    <div class="slideshow-container">
+        <div class="slide">
+            <img src="data:image/jpeg;base64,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" alt="Expert 1">
+            <h3>Dr. Arjun Kumar</h3>
+            <p>Specialist in Organic Farming & Soil Care</p>
+            <p>Contact: arjun.kumar@example.com | Phone: +91 98765 43210</p>
+            <p>Office Address: Green Farm Solutions, New Delhi</p>
+        </div>
+        <div class="slide">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs4lAC5Ge_W8DO2NLYnRyI-mLdnxyZT6FiPQ&s" alt="Expert 2">
+            <h3>Ms. Priya Sharma</h3>
+            <p>Expert in Indoor Plant Care & Hydroponics</p>
+            <p>Contact: priya.sharma@example.com | Phone: +91 91234 56789</p>
+            <p>Office Address: HydroGarden Services, Bangalore</p>
+        </div>
+        <div class="slide">
+            <img src="https://pbs.twimg.com/profile_images/519764065275498496/xuvSBMf5_400x400.jpeg" alt="Expert 3">
+            <h3>Mr. Rakesh Verma</h3>
+            <p>Pest Control & Garden Maintenance Specialist</p>
+            <p>Contact: rakesh.verma@example.com | Phone: +91 87654 32109</p>
+            <p>Office Address: EcoGreen Solutions, Mumbai</p>
+        </div>
+        <div class="slide">
+            <img src="https://media.licdn.com/dms/image/v2/D4D03AQGoPcJXUfRlLA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1718955989553?e=2147483647&v=beta&t=oySLhegjzpqCrFmZJCp92ioaagZVbRMKzTs2Kb8BQCg" alt="Expert 4">
+            <h3>Ms. Meena Gupta</h3>
+            <p>Floral Arrangement & Aesthetic Garden Design Specialist</p>
+            <p>Contact: meena.gupta@example.com | Phone: +91 99887 76543</p>
+            <p>Office Address: Blossom Creations, Jaipur</p>
+        </div>
+        <div class="slide">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQGarZ2KuEHX4Q/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1723622194432?e=2147483647&v=beta&t=cV96TYjsYAJitlBJZcee9uoa4_-F2-3lO3Z9ka46RkU" alt="Expert 5">
+            <h3>Mr. Kiran Das</h3>
+            <p>Expert in Climate-Based Crop Management</p>
+            <p>Contact: kiran.das@example.com | Phone: +91 97654 09876</p>
+            <p>Office Address: AgroTech Solutions, Kolkata</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">&#9664; Previous</button>
+        <button onclick="nextSlide()">Next &#9654;</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.display = i === index ? 'block' : 'none';
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        setInterval(nextSlide, 3000); // Auto-play every 3 seconds
+        showSlide(currentSlide);
+    </script>
+
+    <div class="footer">&copy; 2025 Gardening Consultant Services | All Rights Reserved</div>
+</body>
+</html>

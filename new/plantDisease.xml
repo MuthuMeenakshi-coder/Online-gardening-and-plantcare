@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="plantDiseases.xsl"?>
+
+<plantDiseases>
+  <disease>
+    <name>Powdery Mildew</name>
+    <image>https://img.freepik.com/free-photo/powdery-mildew-on-plant.jpg</image>
+    <description>White, powdery spots on leaves and stems. Remedy: Use neem oil spray or sulfur-based fungicide.</description>
+  </disease>
+  <disease>
+    <name>Root Rot</name>
+    <image>https://img.freepik.com/free-photo/root-rot-example.jpg</image>
+    <description>Roots become brown, soft, and mushy. Remedy: Improve drainage and avoid overwatering.</description>
+  </disease>
+  <disease>
+    <name>Leaf Spot</name>
+    <image>https://img.freepik.com/free-photo/leaf-spot-example.jpg</image>
+    <description>Dark, circular spots on leaves. Remedy: Remove infected leaves and apply copper fungicide.</description>
+  </disease>
+</plantDiseases>

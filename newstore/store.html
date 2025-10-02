@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+    <title>Garden Store</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+    
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+   
+    background: url(https://img.freepik.com/free-photo/lavender-themed-background-with-space-text_1268-24695.jpg) no-repeat center center/cover;
+    background-attachment: fixed;
+}
+
+header {
+    font-family: "Playwrite IN", serif;  
+
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin: 0;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+nav {
+    
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    background-color:none;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.product-card {
+    background:url(https://png.pngtree.com/thumb_back/fh260/background/20231229/pngtree-aesthetic-watercolor-gradient-hand-painted-pastel-purple-background-with-light-lavender-image_13844899.png);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 15px;
+    flex: 0 1 calc(20% - 20px); 
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 50%;
+    border-radius: 8px 8px 0 0;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    margin: 15px 0 10px;
+    font-size: 1.1rem; 
+    color:rgb(7, 7, 7);
+
+}
+
+.product-card p {
+    font-size: 0.8rem;
+    color:rgb(192, 8, 167);
+}
+
+.product-card .price {
+    font-weight: bold;
+    margin: 10px 0;
+    color:rgb(13, 12, 14);
+}
+
+.product-card button {
+    padding: 8px 16px; 
+    border: none;
+    background-color:black;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.product-card button:hover {
+    background-color: #d62edb;
+}
+.cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background:url(https://png.pngtree.com/thumb_back/fh260/background/20231229/pngtree-aesthetic-watercolor-gradient-hand-painted-pastel-purple-background-with-light-lavender-image_13844899.png);
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            max-width: 250px;
+        }
+        .cart h3 {
+            margin: 0;
+        }
+        .cart-items {
+            list-style: none;
+            padding: 0;
+        }
+        .cart-items li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+footer {
+    background: url('https://source.unsplash.com/1600x900/?plants,flowers') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .product-card {
+        flex: 0 1 calc(40% - 20px); 
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card {
+        flex: 0 1 calc(100% - 20px); 
+    }
+}
+#date {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <script>
+     document.addEventListener("DOMContentLoaded", async function () {
+     const today = new Date();
+     document.getElementById("date").textContent = "Today's Date: " + today.toDateString();
+   
+     });
+
+     let cart = [];
+    
+    document.addEventListener("DOMContentLoaded", function () {
+        updateCart();
+        document.querySelectorAll(".add-to-cart").forEach(button => {
+            button.addEventListener("click", function () {
+                const name = this.getAttribute("data-name");
+                const price = parseFloat(this.getAttribute("data-price"));
+                
+                // Check if item is already in cart
+                let existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+
+                updateCart();
+            });
+        });
+    });
+
+    function updateCart() {
+        const cartList = document.querySelector(".cart-items");
+        const cartCount = document.getElementById("cart-count");
+        const cartTotal = document.getElementById("cart-total");
+
+        cartList.innerHTML = "";
+        let total = 0;
+        let itemCount = 0;
+
+        cart.forEach(item => {
+            let li = document.createElement("li");
+            li.innerHTML = `${item.name} x${item.quantity} - $${(item.price * item.quantity).toFixed(2)}
+                <button class="remove-btn" onclick="removeFromCart('${item.name}')">X</button>`;
+            cartList.appendChild(li);
+
+            total += item.price * item.quantity;
+            itemCount += item.quantity;
+        });
+
+        cartCount.innerText = itemCount;
+        cartTotal.innerText = total.toFixed(2);
+    }
+
+    function removeFromCart(name) {
+        cart = cart.filter(item => item.name !== name);
+        updateCart();
+    }
+      
+ </script>
+    <header>
+        <h1>Welcome to Our Garden Store</h1>
+        <p>Discover a wide range of plants, seeds, and gardening essentials.</p>
+        <p id="date"></p> 
+        
+    </header>
+    
+    <div class="cart">
+        <h3>Shopping Cart (<span id="cart-count">0</span>)</h3>
+        <ul class="cart-items"></ul>
+        <p>Total: $<span id="cart-total">0</span></p>
+        <button class="checkout-btn">Checkout</button>
+    </div>
+    <nav>
+        <a href="#plants">Plants</a>
+        <a href="tool.html">Tools</a>
+        <a href="seedstore.html">Seeds</a>
+        <a href="careproduct.html">Care Products</a>
+    </nav>
+
+    <section class="products" id="plants">
+        <div class="product-card">
+            <img src="https://lucknownursery.com/wp-content/uploads/2022/10/coleus-green-maroon-plant-lucknow-nursery-11.png" height="175" width="100"alt="Plant 1">
+            <h3>Coleus</h3>
+            <p >Vibrant foliage, thrives indoors and outdoors beautifully.</p>
+            <p class="price">$15</p>
+            <button class="add-to-cart" data-name="Coleus" data-price="15">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/51gd79iDFcL._AC_UF1000,1000_QL80_.jpg"  height="175" width="100"alt="Plant 2">
+            <h3>White lily</h3>
+            <p>White lily symbolizes purity, peace, and elegant beauty.</p>
+            <p class="price">$45</p>
+            <button class="add-to-cart" data-name="white lily" data-price="45">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="https://unlimitedgreens.com/cdn/shop/files/IMG_4861_768x960_fef97dca-d6a6-4ea7-b708-f996952d60d2.jpg?v=1686312519"height="175" width="100"alt="Plant 3">
+            <h3>Bamboo Plant</h3>
+            <p>Symbol of luck and prosperity.</p>
+            <p class="price">$20</p>
+            <button class="add-to-cart" data-name="bamboo plant" data-price="20">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="https://www.rollingnature.com/cdn/shop/products/PLCLCEHPEMJ-W-Main.jpg?v=1580906745"height="175" width="100" alt="Plant 4">
+            <h3>Spider Plant</h3>
+            <p>Air-purifying and easy to grow.</p>
+            <p class="price">$12</p>
+            <button class="add-to-cart" data-name="spider plant" data-price="12">Add to Cart</button>
+
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQWWl1GgMEpgd37hho9qCmt6b5v7mFnIMnEQ&s" height="175" width="100" alt="Plant 5">
+            <h3>Anthurium</h3>
+            <p>Heart-shaped flowers, symbolizes hospitality and love.</p>
+            <p class="price">$15</p>
+            <button class="add-to-cart" data-name="Anthurium" data-price="15">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="https://img.crocdn.co.uk/images/products2/pr/20/00/03/22/pr2000032241_card4_lg.jpg" height="175" width="100" alt="Plant 6">
+            <h3>Orchid</h3>
+            <p> Exotic blooms representing beauty, strength, and elegance.</p>
+            <p class="price">$45</p>
+            <button class="add-to-cart" data-name="orchid" data-price="45">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="https://rukminim2.flixcart.com/image/850/1000/xif0q/plant-sapling/v/h/a/perennial-yes-no-money-plant-sn11m1a-1-pot-sayantika-nursery-original-imagc8zhybfmbz2g.jpeg?q=90&crop=false"height="175" width="100"alt="Plant 7">
+            <h3>Money Plant</h3>
+            <p>Symbol of prosperity, easy to maintain indoors.</p>
+            <p class="price">$20</p>
+            <button class="add-to-cart" data-name="money plant" data-price="20">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs-fwSu8EggzVoltye_uJS9NnHZcrf444XMg&s" height="175" width="100"alt="Plant 8">
+            <h3>Lavender Plant</h3>
+            <p> Calming fragrance, promotes relaxation and mental clarity.</p>
+            <p class="price">$12</p>
+            <button class="add-to-cart" data-name="lavender plant" data-price="12">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="data:image/jpeg;base64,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" height="175" width="100"alt="Plant 9">
+            <h3>ZZ Plant</h3>
+            <p>Hardy, drought-tolerant, perfect for low-light conditions.</p>
+            <p class="price">$12</p>
+            <button class="add-to-cart" data-name="zz plant" data-price="12">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://vintagerevivals.com/wp-content/uploads/2019/04/Everything-You-Need-to-Know-About-Snake-Plants-13.jpg" height="175" width="100"alt="Plant 10">
+            <h3>Snake  Plant</h3>
+            <p>Tough, air-cleaning, symbolizes resilience and strong protection.</p>
+            <p class="price">$20</p>
+            <button class="add-to-cart" data-name="Snake plant" data-price="20">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxoO7hABIaHUomVM4mfB3pDmu1BrDWDuXL_Q&s" height="175" width="100"alt="Plant 9">
+            <h3>Golden Pothos</h3>
+            <p>Hardy vine, air-purifying, symbolizes wealth and positivity.</p>
+            <p class="price">$20</p>
+            <button class="add-to-cart" data-name="Golden Pothos" data-price="20">Add to Cart</button>
+            
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Garden Store. All rights reserved.</p>
+    </footer>
+</body>
+</html>

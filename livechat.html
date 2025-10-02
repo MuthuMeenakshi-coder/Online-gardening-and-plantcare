@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Garden Buddy Bot 🌱</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-size: cover;
+      font-family: 'Comic Sans MS', cursive;
+      background: url(https://img.freepik.com/free-photo/gardening-tools-space_23-2147673338.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740)no-repeat center center/cover;
+      background-attachment: fixed;
+    }
+
+    .chat-container {
+      max-width: 500px;
+      margin: 50px auto;
+      background: rgba(153, 102, 204, 0.92);
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      color: white;
+    }
+
+    .chat-box {
+      height: 320px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .chat-box p {
+      margin: 10px 0;
+    }
+
+    .user {
+      text-align: right;
+      color: #ffeffe;
+    }
+
+    .bot {
+      text-align: left;
+      color: #e6f7ff;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quick-replies button {
+      background: #e0b3ff;
+      color: #4b0082;
+      border: none;
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .quick-replies button:hover {
+      background: #f2d6ff;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.15);
+      border-left: 4px solid #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .header {
+  background-color:  rgba(153, 102, 204, 0.92);
+  padding: 20px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 50px;
+  margin-right: 15px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.nav-links li a:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color:  rgba(153, 102, 204, 0.92);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 15px 15px 0 0;
+  margin-top: 50px;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+}
+
+.footer a {
+  color: #ffebf7;
+  text-decoration: underline;
+}
+
+.footer .socials {
+  margin: 10px 0;
+}
+
+.footer .socials img {
+  width: 30px;
+  margin: 0 10px;
+  filter: brightness(0) invert(1);
+}
+
+
+  </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-title">
+          <img src="https://cdn-icons-png.flaticon.com/512/2909/2909764.png" alt="GardenBot Logo" class="logo">
+          <h1>GardenBot 🌼</h1>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="D:\html\newhome.html">Home</a></li>
+            <li><a href="D:\html\livechat.html">ChatBot</a></li>
+            <li><a href="D:\html\diary.html">my Diary</a></li>
+            <li><a href="D:\html\new_con.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+      
+      
+      
+
+  <div class="chat-container">
+    <div class="info-box" id="daily-tip">🌿 Tip of the Day: Water your plants in the early morning!</div>
+    <div class="info-box" id="plant-day">🌸 Plant of the Day: Lavender – calming, fragrant, and bee-friendly!</div>
+
+    <div class="quick-replies">
+      <button onclick="quickReply('watering')">💧 Watering</button>
+      <button onclick="quickReply('soil')">🌱 Soil</button>
+      <button onclick="quickReply('sunlight')">☀️ Sunlight</button>
+      <button onclick="quickReply('pests')">🐛 Pests</button>
+      <button onclick="quickReply('quiz')">🧠 Quiz</button>
+      <button onclick="quickReply('fact')">📚 Fact</button>
+      <button onclick="quickReply('tip')">💡 Expert Tip</button>
+      <button onclick="quickReply('diagnose soil')">🔍 Soil Detector</button>
+    </div>
+
+    <div class="chat-box" id="chat-box">
+      <p class="bot">🌼 Hi! I’m Lily 🌸 your garden friend. Ask me anything!</p>
+    </div>
+
+    <input type="text" id="user-input" placeholder="Type here..." onkeypress="if(event.key==='Enter'){sendMessage()}">
+  </div>
+
+  <script>
+    function getBotReply(msg) {
+      msg = msg.toLowerCase();
+
+      const facts = [
+        "Sunflowers follow the sun across the sky! 🌻",
+        "Aloe vera can survive weeks without water!",
+        "Spider plants clean the air in your room!",
+        "Basil grows better when planted with tomatoes 🍅",
+      ];
+
+      const tips = [
+        "Add banana peels to your compost for potassium boost!",
+        "Crushed eggshells keep slugs away 🐌",
+        "Use neem oil to control pests naturally 🌿",
+        "Rainwater is better than tap water for plants!",
+      ];
+
+      const quizQ = [
+        "Q: Which part of the plant absorbs water? \nA) Leaves \nB) Roots \nC) Stem",
+        "Q: What do plants need to make food? \nA) Oxygen \nB) Sunlight \nC) Sand",
+        "Q: Which plant is good indoors? \nA) Cactus \nB) Snake Plant \nC) Mango Tree",
+      ];
+
+      if (msg.includes("hello") || msg.includes("hi")) return "Hi there! Ready to dig into some gardening fun? 🌼";
+      if (msg.includes("watering")) return "Water early morning or evening. Avoid overwatering!";
+      if (msg.includes("soil")) return "Use loamy soil with compost. It should be loose and well-draining!";
+      if (msg.includes("sunlight")) return "Most plants need 6-8 hours of sunlight. Check your plant’s needs 🌞";
+      if (msg.includes("pests")) return "Use neem oil, garlic spray, or ladybugs to control pests naturally!";
+      if (msg.includes("quiz")) return quizQ[Math.floor(Math.random() * quizQ.length)];
+      if (msg.includes("fact")) return facts[Math.floor(Math.random() * facts.length)];
+      if (msg.includes("tip")) return tips[Math.floor(Math.random() * tips.length)];
+      if (msg.includes("diagnose") || msg.includes("soil detector")) return "Place a handful of soil in water. If it floats, it’s sandy. If it clumps, it's clay!";
+      
+      return "Ask me about compost, soil types, sunlight, or try 'quiz', 'fact', or 'tip'! 🌻";
+    }
+
+    function sendMessage() {
+      let input = document.getElementById("user-input");
+      let userMsg = input.value.trim();
+      if (userMsg === "") return;
+
+      let chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML += `<p class="user">You: ${userMsg}</p>`;
+
+      setTimeout(() => {
+        let botReply = getBotReply(userMsg);
+        chatBox.innerHTML += `<p class="bot">🌼 Lily: ${botReply}</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 500);
+
+      input.value = "";
+    }
+
+    function quickReply(msg) {
+      document.getElementById("user-input").value = msg;
+      sendMessage();
+    }
+
+    // 🌿 Tip & Plant of the Day
+    const tips = [
+      "Water your plants in the early morning!",
+      "Turn plant pots every few days for even growth!",
+      "Mix sand for better soil drainage.",
+      "Let soil dry slightly between watering!",
+    ];
+    const plants = [
+      "Lavender – calming, fragrant, and bee-friendly!",
+      "Marigold – keeps bugs away & looks cheerful!",
+      "Snake Plant – great indoor air purifier!",
+      "Basil – easy to grow and great in pasta!",
+    ];
+
+    document.getElementById("daily-tip").innerText = "🌿 Tip of the Day: " + tips[Math.floor(Math.random() * tips.length)];
+    document.getElementById("plant-day").innerText = "🌸 Plant of the Day: " + plants[Math.floor(Math.random() * plants.length)];
+  </script>
+  <footer class="footer">
+    <p>🌸 Let's grow together! Reach us at <a href="mailto:info@gardenbot.com">plantopia@gmail.com</a></p>
+   
+    <p>🌼 Plantopia © 2025 | Happy Planting! 🌿</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Products | Garden Care</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: url(https://img.freepik.com/free-photo/lavender-themed-background-with-space-text_1268-24695.jpg) no-repeat center center/cover;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(53, 12, 53, 0.779); 
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d617f4;
+            text-shadow: 2px 2px 4px #060006;
+        }
+
+        .filter-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            background-color: #da83eb;
+            color: #170418;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .filter-btn:hover {
+            background-color: #db70ee;
+            transform: scale(1.05);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background-color: #f19fee;
+            border: 2px solid #f24ad9;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            border-bottom: 2px solid #0f0c0f;
+            border-radius: 5px;
+        }
+
+        .product-card h3 {
+            color: #250723;
+        }
+
+        .product-card p {
+            color: #e317d8;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #e327dd;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            width: 300px;
+            text-align: center;
+        }
+
+        .modal button {
+            background-color: #cf53d1;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .gardening-tips, .care-calendar {
+            margin-top: 30px;
+            background-color: #f3a2f4;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .gardening-tips h2, .care-calendar h2 {
+            color: #170a18;
+        }
+
+        .gardening-tips ul, .care-calendar ul {
+            text-align: left;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Garden Care Products 🌻</h1>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <button class="filter-btn" onclick="showAll()">Show All</button>
+            <button class="filter-btn" onclick="showCategory('fertilizer')">Fertilizers</button>
+            <button class="filter-btn" onclick="showCategory('pest')">Pest Control</button>
+            <button class="filter-btn" onclick="showCategory('watering')">Watering Tools</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+            <div class="product-card" data-category="fertilizer">
+                <img src="https://m.media-amazon.com/images/I/612JPcKSEPL.jpg" alt="Compost">
+                <h3>Organic Compost</h3>
+                <p>Price: ₹150</p>
+                <button onclick="showModal('Organic Compost', '₹150')">View Details</button>
+            </div>
+
+            <div class="product-card" data-category="pest">
+                <img src="https://smithspestmanagement.com/wp-content/uploads/2021/04/natural-insecticide.jpg" alt="Pesticide">
+                <h3>Eco-Friendly Pesticide</h3>
+                <p>Price: ₹120</p>
+                <button onclick="showModal('Eco-Friendly Pesticide', '₹120')">View Details</button>
+            </div>
+
+            <div class="product-card" data-category="watering">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtS8Hyg-z_s2eCJBOt1bm4-f3HLCFmHbWwQg&s" alt="Sprinkler">
+                <h3>Automatic Sprinkler</h3>
+                <p>Price: ₹800</p>
+                <button onclick="showModal('Automatic Sprinkler', '₹800')">View Details</button>
+            </div>
+        </div>
+
+        <!-- Gardening Tips Section -->
+        <div class="gardening-tips">
+            <h2>🌱 Gardening Tips 🌿</h2>
+            <ul>
+                <li>Water plants early in the morning for better absorption.</li>
+                <li>Use compost to improve soil fertility naturally.</li>
+                <li>Prune plants regularly to promote healthy growth.</li>
+            </ul>
+        </div>
+
+        <!-- Care Calendar Section -->
+        <div class="care-calendar">
+            <h2>🗓️ Care Calendar 📅</h2>
+            <ul>
+                <li>🌸 Spring: Fertilize and prune your plants.</li>
+                <li>🌞 Summer: Water frequently to avoid dehydration.</li>
+                <li>🍂 Autumn: Add mulch to protect soil from cold.</li>
+                <li>❄️ Winter: Protect delicate plants with coverings.</li>
+            </ul>
+        </div>
+
+        <!-- Modal for Product Details -->
+        <div class="modal" id="productModal">
+            <h2 id="modalTitle"></h2>
+            <p id="modalPrice"></p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function showAll() {
+            document.querySelectorAll('.product-card').forEach(card => card.style.display = 'block');
+        }
+
+        function showCategory(category) {
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.display = card.getAttribute('data-category') === category ? 'block' : 'none';
+            });
+        }
+
+        function showModal(title, price) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = `Price: ${price}`;
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

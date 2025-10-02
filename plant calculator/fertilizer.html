@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizer Calculator</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:url(https://img.freepik.com/free-photo/workplace-items-arrangement-flat-lay_23-2148975821.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;
+            background-attachment: fixed;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .calculator-container {
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .calculator-container::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            background-image: url('images/plant-doodle.png');
+            background-size: 100px;
+            width: 100px;
+            height: 100px;
+            opacity: 0.3;
+        }
+        h1 {
+            color: #7b5ea7;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #7b5ea7;
+            border-radius: 10px;
+        }
+        button {
+            background-color: #7b5ea7;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background-color: #5e4785;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #5e4785;
+        }
+        .image-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .image-container img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Fertilizer Calculator</h1>
+        <div class="image-container">
+            <img src="data:image/png;base64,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" alt="Fertilizer">
+            <img src="data:image/jpeg;base64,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" alt="Plant">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb6_GQrOMifi5CX40OX4a6qZgurA5JUtMeTQ&s" alt="Garden">
+        </div>
+        <div class="input-group">
+            <label for="plantType">Select Plant Type:</label>
+            <select id="plantType">
+                <option value="vegetable">Vegetables</option>
+                <option value="flower">Flowers</option>
+                <option value="herb">Herbs</option>
+                <option value="fruit">Fruit Trees</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="growthStage">Select Growth Stage:</label>
+            <select id="growthStage">
+                <option value="seedling">Seedling</option>
+                <option value="growing">Growing</option>
+                <option value="flowering">Flowering/Fruiting</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="soilType">Select Soil Type:</label>
+            <select id="soilType">
+                <option value="sandy">Sandy</option>
+                <option value="clay">Clay</option>
+                <option value="loamy">Loamy</option>
+                <option value="silty">Silty</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="fertility">Soil Fertility Level:</label>
+            <select id="fertility">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="plantArea">Planting Area (sq.m):</label>
+            <input type="number" id="plantArea" placeholder="Enter area size">
+        </div>
+        <button onclick="calculateFertilizer()">Calculate Fertilizer Requirement</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function calculateFertilizer() {
+            const plantType = document.getElementById('plantType').value;
+            const growthStage = document.getElementById('growthStage').value;
+            const soilType = document.getElementById('soilType').value;
+            const fertility = document.getElementById('fertility').value;
+            const plantArea = parseFloat(document.getElementById('plantArea').value);
+
+            let fertilizerAmount = 0;
+
+            if (plantType === "vegetable") fertilizerAmount = plantArea * 0.5;
+            else if (plantType === "flower") fertilizerAmount = plantArea * 0.3;
+            else if (plantType === "herb") fertilizerAmount = plantArea * 0.2;
+            else if (plantType === "fruit") fertilizerAmount = plantArea * 0.6;
+
+            if (growthStage === "seedling") fertilizerAmount *= 0.8;
+            else if (growthStage === "flowering") fertilizerAmount *= 1.2;
+
+            if (soilType === "sandy") fertilizerAmount *= 1.2;
+            else if (soilType === "clay") fertilizerAmount *= 0.8;
+
+            if (fertility === "low") fertilizerAmount *= 1.5;
+            else if (fertility === "high") fertilizerAmount *= 0.7;
+
+            document.getElementById('result').innerHTML = 
+                `Recommended Fertilizer: ${fertilizerAmount.toFixed(2)} kg`;
+        }
+    </script>
+</body>
+</html>

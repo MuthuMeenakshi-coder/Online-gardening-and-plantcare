@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardening Consultant - Home</title>
+    <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+
+    <style>
+              @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url(https://img.freepik.com/free-photo/desk-workspace-with-various-elements_23-2148043207.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;           
+            color: transparent;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            font-family: "Playwrite IN", serif;  
+            font-weight:bolder;
+            color: #0d0420;
+            text-align: center;
+            padding: 100px;
+            font-size: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .container {
+            display:flexbox;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 70px;
+            padding: 150px;
+        }
+        .card {
+            background-color: rgba(189, 167, 246, 0.564);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            color: #6a1b9a;
+        }
+        .footer {
+            background-color: transparent;
+            color:black;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Gardening Consultant Services</div>
+
+    <div class="container">
+        <div class="card">
+            <a href="D:\html\consultant\expert_profile.html"><h3>🌿 Expert Profiles</h3></a>
+            <p>Meet experienced gardening experts to guide you.</p>
+        </div>
+        <div class="card">
+            <a href="D:\html\consultant\appoint_book.html">            <h3>📅 Book an Appointment</h3>
+            </a>
+            <p>Schedule a personalized session with our consultants.</p>
+        </div>
+        
+        <div class="card">
+            <a href="D:\html\consultant\resource.html">            <h3>📚 Gardening Resources</h3>
+            </a>
+            <p>Download guides and tips to improve your garden.</p>
+        </div>
+        <div class="card">
+            <a href="D:\html\new-tips.html">            <h3>🌼 Tips & Tricks</h3>
+            </a>
+            <p>Learn effective gardening techniques for better growth.</p>
+        </div>
+    </div>
+
+    <div class="footer">&copy; 2025 Gardening Consultant Services | All Rights Reserved</div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Your Gardening Consultation</title>
+    <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+     
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+        body {
+            font-family: Arial, sans-serif;
+            background: url(https://img.freepik.com/free-photo/top-view-desk-concept-with-laptop_23-2148236865.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;    
+            background-attachment: fixed;     
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color:rgb(120, 5, 116);
+            font-weight: bolder;
+            font-family: "Playwrite IN", serif;  
+
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.5rem;
+        }
+
+        .appointment-container {
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .appointment-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .appointment-form h2 {
+            font-size: 28px;
+            color: #191b1a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #111211;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group button {
+            background-color: #111311;
+            color: white;
+            padding: 12px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .form-group button:hover {
+            background-color: #ef8cd6;
+        }
+
+        footer {
+            color: black;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Confirmation message style */
+        .confirmation-message {
+            display: none;
+            background-color: #f898db;
+            color: black;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Schedule Your Gardening Consultation</h1>
+            <p>Book a personalized session with our gardening experts and bring your garden to life!</p>
+        </div>
+    </header>
+
+    <div class="appointment-container">
+        <form class="appointment-form" id="appointmentForm" onsubmit="return submitForm()">
+            <h2>Book Your Appointment</h2>
+            
+            <div class="form-group">
+                <label for="service">Select Service:</label>
+                <select id="service" name="service" required>
+                    <option value="consultation">Garden Consultation</option>
+                    <option value="plant-care">Plant Care</option>
+                    <option value="landscape">Landscape Design</option>
+                    <option value="maintenance">Garden Maintenance</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Select Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Select Time:</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Notes:</label>
+                <textarea id="message" name="message"></textarea>
+            </div>
+
+            <div class="form-group">
+                <button type="submit">Book Now</button>
+            </div>
+        </form>
+        
+        <!-- Confirmation Message -->
+        <div id="confirmationMessage" class="confirmation-message">
+            <h3>Thank you for booking your appointment!</h3>
+            <p>Your gardening consultation has been successfully scheduled. Our team will contact you soon to confirm the details.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Plantopia | All rights reserved</p>
+    </footer>
+
+    <script>
+        // Function to handle form submission
+        function submitForm() {
+            // Prevent form from submitting to server
+            event.preventDefault();
+
+            // Hide the form
+            document.getElementById("appointmentForm").style.display = "none";
+
+            // Show the confirmation message
+            document.getElementById("confirmationMessage").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

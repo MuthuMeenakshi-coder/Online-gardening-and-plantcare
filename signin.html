@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Register Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url(https://img.freepik.com/free-photo/view-mountain-with-dreamy-aesthetic_23-2151700201.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+       
+            
+        }
+        
+        
+        .register-container {
+            width: 100%;
+            max-width: 400px;
+            background:none;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(81, 15, 214, 0.1);
+        }
+
+        .register-container h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 10px;
+            background-color:black;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background-color: white;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .form-footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1>Register</h1>
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="Phone-No">Phone-No</label>
+                <input type="number" id="Phone-No" name="Phone-No" required>
+            </div>
+            <button type="submit" class="register-button"><a href="D:\html\newhome.html">Register</a></button>
+        </form>
+        <div class="form-footer">
+            <p>Already have an account? <a href="D:\html\loginpage.html">Login</a></p>
+        </div>
+    </div>
+    
+</body>
+</html>

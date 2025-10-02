@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gardening Events</title>
+  <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+     
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+    body {
+   background: url(https://img.freepik.com/free-photo/blank-paper-with-gift-box-flower-branch_23-2148069138.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;
+   background-attachment: fixed;
+   
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+ 
+}
+
+header {
+  font-family: "Playwrite IN", serif;  
+  color:black;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.events-container {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.event-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.event-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.event-card .content {
+  padding: 1rem;
+}
+
+.event-card h3 {
+  margin: 0.5rem 0;
+  color: #ce0dab;
+}
+
+.event-card p {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.event-card button {
+  background: #6e1478;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.event-card:hover {
+  transform: scale(1.02);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.modal-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌿 Gardening Events & Lectures</h1>
+  </header>
+
+  <section class="events-container" id="events"></section>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <img id="modalImage" src="" alt="Event" class="modal-img" />
+      <p id="modalDescription"></p>
+      <form id="rsvpForm">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <button type="submit">RSVP</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const events = [
+  {
+    title: "Spring Planting Workshop",
+    type: "Workshop",
+    image: "https://img.freepik.com/free-photo/medium-shot-smiley-people-greenhouse_23-2149098324.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740",
+    description: "Prepare your garden for spring with composting, transplanting, and pest prevention techniques.",
+  },
+  {
+    title: "Urban Gardening Webinar",
+    type: "Webinar",
+    image: "https://img.freepik.com/free-photo/agricultural-woman-holding-tablet-rose-garden_1150-14727.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740",
+    description: "Learn to grow herbs and veggies in small spaces using creative containers and vertical setups.",
+  },
+  {
+    title: "Local Gardeners Meetup",
+    type: "Meetup",
+    image: "https://img.freepik.com/free-photo/portrait-male-female-gardener-looking-after-plants-garden_23-2148165207.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740",
+    description: "Share tips, exchange seeds, and enjoy garden talks with fellow local enthusiasts.",
+  },
+  {
+    title: "Lecture: Organic Pest Control",
+    type: "Lecture",
+    image: "https://img.freepik.com/free-photo/full-shot-smiley-teacher-kids-outdoors_23-2148673158.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740",
+    description: "Discover eco-friendly ways to manage pests without harmful chemicals. Speaker: Dr. Green.",
+  },
+  {
+    title: "Lecture: Seasonal Gardening Guide",
+    type: "Lecture",
+    image: "https://img.freepik.com/free-photo/close-up-man-selling-crops-from-his-garden_329181-16533.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740",
+    description: "Month-by-month planning to make your garden bloom year-round. Includes downloadable calendar.",
+  },
+  {
+    title: "Lecture: Soil Science for Gardeners",
+    type: "Lecture",
+    image: "https://img.freepik.com/premium-photo/midsection-woman-holding-potted-plant_1048944-17219472.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740",
+    description: "Deep dive into soil health, pH balance, composting and nutrients. Hosted by SoilSmart Labs.",
+  }
+];
+
+function renderEvents() {
+  const container = document.getElementById("events");
+  container.innerHTML = "";
+  events.forEach(event => {
+    const card = document.createElement("div");
+    card.className = "event-card";
+    card.innerHTML = `
+      <img src="${event.image}" alt="${event.title}">
+      <div class="content">
+        <h3>${event.title}</h3>
+        <p><strong>Type:</strong> ${event.type}</p>
+        <button onclick="openModal('${event.title}', '${event.image}', \`${event.description}\`)">View Details</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function openModal(title, image, description) {
+  document.getElementById("modalTitle").innerText = title;
+  document.getElementById("modalDescription").innerText = description;
+  document.getElementById("modalImage").src = image;
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+}
+
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("RSVP received! 🌿 We'll contact you soon.");
+  closeModal();
+});
+
+window.onload = renderEvents;
+
+  </script>
+</body>
+</html>

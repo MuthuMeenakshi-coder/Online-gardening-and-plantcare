@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Gardening Bliss</title>
+  <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+     
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+    /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f4f4;
+  color: #333;
+  background: url(https://img.freepik.com/free-photo/desk-workspace-with-various-elements_23-2148043207.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;
+  background-attachment: fixed;
+}
+
+/* Hero */
+.hero-section {
+  padding: 5rem 1rem;
+  color: rgb(19, 19, 19);
+  text-align: center;
+  font-family: "Playwrite IN", serif; 
+  font-size: 3rem;
+  font-weight: bolder;
+
+}
+
+.hero-section h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.hero-section p {
+  font-size: 2rem;
+}
+
+/* Main Contact */
+.main-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+.form-section, .info-section {
+  flex: 1;
+  min-width: 300px;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.form-section h2, .info-section h2 {
+  margin-bottom: 1rem;
+  color: #802fe4;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+form button {
+  background: #8249fd;
+  color: white;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #7563eb;
+}
+
+.confirmation {
+  color: rgb(70, 1, 181);
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.timings h3 {
+  margin-top: 2rem;
+  color: #555;
+}
+
+/* Map */
+.map-section {
+  margin: 2rem auto;
+  max-width: 1200px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  background: transparent;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <h1>Contact Us</h1>
+    <p>Have a question or feedback? We'd love to hear from you!</p>
+  </section>
+
+  <!-- Main Section -->
+  <section class="main-contact">
+    <!-- Contact Form -->
+    <div class="form-section">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Full Name *" required />
+        <input type="email" name="email" placeholder="Email Address *" required />
+        <input type="tel" name="phone" placeholder="Phone Number *" required />
+        <textarea name="message" rows="5" placeholder="Your Message *" required></textarea>
+        <button type="submit">Submit</button>
+        <p class="confirmation" id="confirmationMsg"></p>
+      </form>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="info-section">
+      <h2>Our Contact Details</h2>
+      <p><strong>Email:</strong> plantopia@gmail.com</p>
+      <p><strong>Phone:</strong> +91 76019 83396</p>
+      <p><strong>Address:</strong> 123 Green Street, Garden City, India</p>
+
+      <div class="timings">
+        <h3>Working Hours</h3>
+        <p>Monday - Friday: 9:00 AM to 6:00 PM</p>
+        <p>Saturday: 10:00 AM to 4:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Embed -->
+  <section class="map-section">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.145938421744!2d73.85518757464612!3d18.520709969161305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c0898a6d67b7%3A0x49c688ff3e7da5b2!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1712834008888" 
+      width="100%" 
+      height="400" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Plantopia. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  document.getElementById("confirmationMsg").innerText =
+    "Thanks for reaching out! We'll get back to you shortly.";
+  this.reset();
+});
+
+  </script>
+</body>
+</html>

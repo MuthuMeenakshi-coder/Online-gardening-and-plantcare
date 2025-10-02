@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Gardening Slider</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url(https://media.istockphoto.com/id/1256173141/vector/organic-gardening-icons.jpg?s=612x612&w=0&k=20&c=oQc-ZKmCGezXkyTMqB7evUz5J3l8TCZGBhMDl8MNBr0=);
+            background-attachment: fixed;
+        }
+        .slider-container {
+            position:relative;
+            width: 80%;
+            max-width: 600px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+        .slider {
+            display:flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            padding: 20px;
+        }
+        .slide img {
+            width: 100%;
+            height: 340px;
+            border-radius: 10px;
+        }
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+    </style>
+</head>
+<body>
+    
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide">
+                <img src="https://c2.staticflickr.com/8/7357/26756759743_b9632e60d6_c.jpg" alt="Grow Fresh Herbs">
+                <h2>Grow Fresh Herbs</h2>
+                <p>Learn how to grow fresh herbs at home easily.</p>
+            </div>
+            <div class="slide">
+                <img src="https://www.thespruce.com/thmb/-WnkgPYP9QW-3Axu5AYqNGYPJQk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/indoor-gardening-beginner-guide-5199347-hero-3ddcdb1a1ca044fdb0c8068c3974ea0e.jpg" alt="Indoor Plants">
+                <h2>Indoor Plants</h2>
+                <p>Best indoor plants to improve air quality.</p>
+            </div>
+            <div class="slide">
+                <img src="https://www.botanicalinterests.com/community/blog/wp-content/uploads/2024/08/6-steps-for-an-organic-garden.jpg" alt="Organic Gardening">
+                <h2>Organic Gardening</h2>
+                <p>Tips to start your organic garden successfully.</p>
+            </div>
+        </div>
+        <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function moveSlide(n) {
+            slideIndex += n;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            document.querySelector(".slider").style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+        setInterval(() => moveSlide(1), 3000);
+    </script>
+</body>
+</html>

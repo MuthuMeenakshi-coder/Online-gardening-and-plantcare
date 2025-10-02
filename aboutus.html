@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us | Gardening World</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(to right, #e0c3fc, #8ec5fc);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #7a5fac;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #4d2c91;
+      margin-bottom: 20px;
+    }
+
+    .content {
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+      padding: 0 15px;
+    }
+
+    /* Floating icons */
+    .leaf {
+      position: absolute;
+      width: 40px;
+      animation: float 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    /* Team section */
+    .team-section {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      width: 200px;
+      height: 260px;
+      perspective: 1000px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-front img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-top: 10px;
+      border: 2px solid #7a5fac;
+    }
+
+    .card-front h4 {
+      margin-top: 10px;
+      color: #7a5fac;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      font-size: 0.95rem;
+      padding: 20px;
+    }
+
+    /* Timeline Section */
+    .timeline {
+      margin: 60px auto;
+      max-width: 900px;
+      padding: 0 20px;
+    }
+
+    .timeline h3 {
+      text-align: center;
+      color: #4d2c91;
+      margin-bottom: 30px;
+    }
+
+    .timeline ul {
+      list-style: none;
+      position: relative;
+    }
+
+    .timeline ul::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: #7a5fac;
+      transform: translateX(-50%);
+    }
+
+    .timeline li {
+      position: relative;
+      width: 50%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .timeline li:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline li:nth-child(even) {
+      left: 50%;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      top: 30px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #7a5fac;
+      z-index: 1;
+    }
+
+    .timeline li:nth-child(odd)::before {
+      right: -8px;
+    }
+
+    .timeline li:nth-child(even)::before {
+      left: -8px;
+    }
+
+    .timeline li div {
+      background: rgba(255,255,255,0.9);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      background: #7a5fac;
+      text-align: center;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://cdn-icons-png.flaticon.com/128/427/427735.png" class="leaf" style="top:-100px; left:20px;" />
+  <img src="https://cdn-icons-png.flaticon.com/128/427/427735.png" class="leaf" style="top:-200px; left:300px;" />
+  <img src="https://cdn-icons-png.flaticon.com/128/427/427735.png" class="leaf" style="top:-150px; left:600px;" />
+
+  <header>🌱 About Us - Plantopia</header>
+
+  <div class="container">
+    <h2>🌼 Who Are We?</h2>
+    <p class="content">
+      Gardening World is more than just a website — it's a place where kids, parents, and plant lovers grow together 🌿. We believe in playful learning, joyful planting, and building green habits from the roots up. From educational games to plant diaries, everything we do is filled with fun and nature's magic. 🌍
+    </p>
+
+    <div class="team-section">
+      <h2>🌟 Meet Our Gardeners</h2>
+      <div class="team-grid">
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhMTEhIWFhUXFhgXGRcVFxcVFRkXGBUWFhgVGBUYHSggGBslGxUVITEiJSkrLi4uFyAzODMtNygtLisBCgoKDg0OGxAQGy8lICUtLS0tNS0tLS0rKys1LS0tMi0rNS0tLS0tLy0uKy0tLy0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABQcDBAYCAQj/xAA/EAABAwEFBAcGAwgBBQAAAAABAAIRAwQFEiExBkFRYRMicYGRobEHMkLB0fBScuEUI2KCkqKy8TMVNEOTwv/EABoBAQADAQEBAAAAAAAAAAAAAAACAwQBBQb/xAAoEQACAgEEAgEEAgMAAAAAAAAAAQIDEQQSITFBUWEFIjKxE6EzgZH/2gAMAwEAAhEDEQA/ALxREQBERAEREAREQBERAEREAREQBFp3pedKz0zUrPDWjjqTwaNSeQVaX97RK1UltmHRM/EYNQ/JvdnzUowciMpKJa6KqLov2uyh0gquL2OOLES7ECZh08j5Kw9nb6ZaqWNuThk9syWn6HcUcGgppkoiIokgiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIigttr6/ZLHVqg9eMLPzuyB7sz3IgSdS8aLXYXVWB34S5oI7ROSy0rQx3uva7sIPovzpd9ufJdjOImSZMk8Sd66uxV+mHWb1hpUYS1w71a6+Mle/nDLlRVfZb4t9m915r0+FSXOjtnF96LsNntrKFq6n/HV303b/wAp+L15KDjxlcklLw+DoFq3neFOhSfWquwsYJJ9AOJJgDtS23jRpNLqtRrWjUk+UazyVP8AtJ2uZaqjKVFx6CmMTpBbjeZjI7gIj8xRLJ3JGX/fdW21TVqHCwZMZOTW8OZ4latHAPiC5+vby45aLzTrO4qz+aK4SIPTyly2WDdNVpY6nkQeBzz5Lb2RvX9mtTZPUecDp5mGuPYfUrirvtByKkatac1YsNN+yiWYtL0foFFHbOWs1bLQqHV1NpPbEHzlSKymtBERAEREAREQBERAEREAREQBERAEREAVWe3G1kNstIaE1HnuwNH+Tlaaqf242Y4rJUjqxUYTzljh5YvBdR1dlf2BsAu4aLWtt7VA6MRgc1tWKoIwrDXukkkzke9WNScVtK8xU3vNVt/Vh/5HCOZWzTv2u4Y+s/D8eeRGnW3HvW1YrkYDLwSOHH6L1brMCcVVwwN0YNAPwgaAcSubLFyd31vhI16V5tLQ52ZdrOZxZmecyfBaFpPS1PeDRAy3kgRlu3ea0LTVc97ywZE5Rl4Lw+zVciW+pVbtzwy2NWOUT9muhsbz3j5LP/0sblz9C2vZvI7VJUr2cdSrIzrx0VShanwyXp2cNCx1aq0xbQdXLduOyOtVppUGfG4A8mDN7u5oKnKaxwVxrecsvjZGiWWKytOvQsJ7S0E+ql15psDQGjQAAdgyXpUFwREQBERAEREAREQBERAEREAREQBERAFz+3Nw/tlkfSbHSDr0yfxt3d4kd66BEB+WXhzHFrgWuaSCDkQQYII3EFZm3k4CFYntguuzdI19Pq2hwmoB7hbuc/g7gd4GegVTPrGYAz8vFde6Cz7JpRn2bta8XnKTO4BeG0nVPedI7er46uPZ4rBZ6WeefH7+S6C7WMI94TunIeP08VTKbZbGEV4I9tGBkPkF5LeSmLVY3NzdGekQZ7Ao+oPv9d6gTNGsCRm2fvjuWnTsjScpHiCDwI+alHWedc/vgtWpZ4MjKF0GSjd7SPi8f1XW7HVRZHl7RDiI6TUgcIOg0nI81y1ktAmDA7Y+wusAb0YIMHmZE8J3cs+wqE+VjJ2OE84LbuHaBtYBroD43aHmFOqirnvYscIJEHjm08QeH3xVvbOXoK9OfiGThz49hUqbW3tl3+yF9Kit0ev0S6Ii0GYIiIAiIgCIiAIiIAiIgCIiAIiIAta8bW2jSfVdoxpPhoO85LZXFe1K8cFnZRBzqOk/lbB9SPBTrjukkRk8LJUe1F6urVHucZL3EnxyaOW7sC54rZtj8TzG7IdywGBrn6fqoXy3yb8F9S2xwe6Q4T6Lds9ownqwTx3BaAM8fvvWZhjd9PBUFp1VhptqN94ud8TvkOA8ysFewEGGif0+/sqNsFsIIkmOA+nFT1ntwiTGfoPvzUSSIh9OF6sl3Gp1iCWzAA1e/cxvzKkrLQFoqta0SToBl1Rq4n4Rz3AbyrFuy5WUWtMYngRIEBo/CwH3R5neq5S9FkIrtnB3jsIDTYGnDWwOc4jQuBBjs60dwXN2K0PDX0qnvUzEHeJ07jp2q6ugzJOugHAfX6BVXtxd/RWkVBkHktd36Hz8lGEnnDLJRTWURbX5gg/f3813exF7OFWkWn3j0bhOU7ge+M+cquLLW+E5buw7u7cpm4bWWVS05TmOTm5/VdmsfcvBGHKcX5P0PTeCARoc16UJs3fDa1MnQhxnkSZIPDMnkptbU01lHnSi4vDCIi6cCIiAIiIAiIgCIiAIiIAiIgCpb2lXmalpqRmGDo29xgn+r0VyV6waCSYgEydF+d7+t+Jznn4vEgCMu3ir6WllshJN4RCWqGANGu88ezl/tareJXp0uJJ/0gCzTe58dGmPCPTAvUrwSkqplhmY5Zf2kn0A5cFpYpMDM8Bn9ldjsts71hUq5ncBnHhq7s0VcpJFsK3I63YW7eiph7x13jEeQiGt8JPepq9766EdVhe46AaL5Zsh9+C+vqAZrPk0bUcw+/b1eZp2UYebSPNzgtC97RWrsdRtdnNF7h1HwcBeM2ic4O7VdNa9oKdPImTwAk+AzWGltFZ600nb9WvEctD2LuTqi0VDVJDsxnJBHP4h81JWOpjw59duh4jhzynms+3l29BXxtzp1BPf9VAUK8Zyr/yRnf2yLm2BpGq1zqb8NduYn3KjYDS10bsmmRpi3rvrttmKWuBa4atOo++WR1HKiNl9pnWeo14zg5wcJI3g7j+gVrWHaez2nBVZUAqUyJa6A5zDk9vMgEkdnMqdTUVgqvi5PcjsEXxpkL6tBkCIiAIiIAiIgCIiAIiIAiLXtlrbTALpJJhrWiXOPAAf6G9AQm2F6vp0K/RnDgpkuflIc4QykwH43EjPcDOchUBaaLnO3nidVYftPv6qCbOWtY1zhVc2Q94OEBofHV3TEnUKr69oJOpd2k+illJck4pmSoI19fksLqn3oterXI3HxkeawG1fcD1VMpZ6LYx9m4Xwvr4aMVR2Bp0Hxu+i+3HT6R5yzAynNSmz9zmrbg2vGksB0MRnnqQFTnLwXqOI7j5cl92ei4TSLeDnh07882wN2asq7LW17Q5uhVa26w1adptLXUGVCS9g6SYYDIa8AOHwkEHOIHNdbsDd1VlAl2bOkcGRoIAJAn4fe72nioW1YW5FlN+57GdrSdIWjfFo6Om95MAAknkBJUjZaKW27RUGFwlu8cRMwqMF2cMpKvUNcdNUrYpeYsrTUnAB1nOczIQIzcd5OgUntDs3UstOhabM95pPLHBhcT70RGLQ5x/pTbdhCxxwhupGLryWnL3YgGF3FWxCoyjSLMNKlhhpzccLcIk/otUrIJYRlhXY5bpHD7Zsc676T6jQHyyADMAwIxbzEqvKBw6iR96K4/aHY8VmZGgqAQOAa4wB3BVle1jDGtJETqN8H9IVdcscF869y3+jPdlVoIcNOI17xvVsXdUs9sssOpsfXDcLHt6tSdGvxNzgZSDvEfEFSN31SCQTlxXZ7LXs6z1WVBoHDENxgg/I/wBIVj+15M+N6x58Fu3S+vZqzbNXealN4PQ1T70tEmm/nGh3x2gdGwyAVCX88PFlwamq2o07w1rXFzvAgfzBTjWwABuWhcGOXPJ9REUiIREQBERAEREAREQBRFstGCrVqHMtptawHdiL3OPZ1ATyYpdRN82fFj50XsPa4ODT3dYfzoCiLzFS0GtXcSYh7yeNR2FjfD/FQAo68PuPVWM6yClc1SoR1q9o74pPIaPCm/8AqVe2p+FsbwM+3h3SuNcZZcnl4RFW0yeQy79/mvlis4cYO+Y7tV5Ycl7stGo+o0UgS+erH3ACpZdHvJL3JR6K0CcgZbn4g+SsOy3U2rDsgRo7fPIjNRNl2JtL6bHVHU2VJBDWSTlvM5BdNTslWzhoqYXT+CTnzESO1ZLG+z06VHo2RdDHkGqBUIEAuGIxwlylrNZWtaGtaGtG4AAZ66aLTsdrBW7+3MDg0uAJ0BMT2KCeSNkNr4RgFua10SBGXhkt2jaWuMAgnkufvOlZGuJfVhx3SSc+ICy3bfthacDHQ/ScObj3ST3onydlXmOUn/wmag5rVrVQ3evhe8yXAAbs845jceSjrPaKDielJ6xc1uZEYThMRvRnYYxlkdthf7aFBpc0OmoIBMZ4XSfBVdedvdWcXEADcBoBr39qu6o2lTdTpmm1+KcJgEiACcR7N6gdp9l7LaWPdTDKVYGA4DC1xyycBkRnrEhW1yiu+yi5Tl+PRUNIQQeanrM+GA9n+LvqoQ0ziw7wY7wYU1ZBjexg0B7stSeQCun0Zq+y9Ni6JdQpOeSXdGySdzIBYxo3Cczxgd3VKMuKz4GAAQCxgbOuFrcIngTr3qTWmKwjFJ5bYREXSIREQBERAEREAREQBYLY7C1zuDTr2ffis617ZWY1rnVCAxjS5xOkZ/QoCltuL0NOhRsXx0albF31Cabo/I8H+ZV9aTOIKf2wt/7RaKlXe4zHIANa3tDWtUC4z1h3hQnno0QRoxGa7jYGnTpgVnCS4kH+ECIB4Sc/Bci6lOiyWK3VaBmmYnUHNp7QqZptYRdVJRlll0WS/G/viR1m4i2d4HugfeqkLNbh0bqjGl7oxbsTspy49iqm7dp2vIa9uB2gMy3x3Dkcl2VxXgGkDFDTmM8uYBWVpx7NyUZrMTxa78YyuMWRewOIDTAMmZgZGI1U3Z70pVW4cTXA7pB8lu9LRqGXta7LeAdO3tWU0LM4R0bPALmBKftHM19nGYiWUWOB3GB5qRu66+i6zmsZGgbu5rR2rttSxU+mpfvKcgOa5xDmyYBDoMiYyPHVLhr1LVTbVtHVY4SKbSTI3YnZT2R4rm3yWu+co7cmK9b9c4llnY6q7Tq+6Dzd8hKw7PXDXhtS0uEtqudgA0mTJPInJdO63U6Yhoa0DQAADwChbx2mpU5c4gTvJifqu8Fabxxwb14QHYx8Iwt7XanwAXD7UbRCm002Ol8ECN06vPyXm8ttWvBDA46xlAmIEk5+S4p7XOJc45kySforK6svLKbLtqxFmJhjTx3ro9mrQynUpue0FuNoP5TiBPdke0KAweHmSt5lTCWA6ZT3k/qr58ozQfJ+mLmtwrU21GmcoP5hr981vgqrfZ1ezmuwAyc5b+MNG7g4DMccx2WbZagcMTcwTI7Ms1bXPdEzXV7JYMyIisKgiIgCIiAIiIAiIgPhMZlcB7Qr1c+nVpsMU6YHSu/FUP8Ax0BzM4jwA4ldhftrNKi+oG4i3RvFxyY3veWhcJ7Q7H0Fis9EEn99iqPOr6hp1HOce0yf9LqOoqW2MJ+Z5rQrAiIOa7TaK5XUbFZKhGdXE8/znqjuY1niuRtbc/L78VW0Xpmn0p/19FstEjMR96r5ZbPieB49y3rcIfA4Aeq6q/s3/OCDs+/Z8ZIirTXqlaKjfdqPbyDiB4St+12aIP3ulR5GX33KNkHF4ZOuzcsomLsvy0gH94TH4gCu7um013YQSM+H+1Xl0U/h3kiO+G/RW9s9YYaHEdiyXQw8YPQoszDOckH7RjhsoYXSXvaPA4j/AIrb2VPSWZkGDhGW7RRPtGdiq0mbg0u7yYHo5buwT4pxwJHn9IVbX2lifLNTa+0VaFJ7mxIgcYxECfNVu+q+o7E9xc7iTJ/QK5duLv6SyVcIkhhI7hiHmAqdpDQDUmFdQvC7Mupn031g90qEmILjwHzOgUpZrne7Rsefouu2fuWm2m0FsuPvTuIyK6alRDRAEL269FBLMuT5y76nLOIIp+32Z9J+FwjKRzB9N47li3Dmfv1XU7fYDUYQcxIdGfAx2/VRey9yvtloZRYcOLU6hrRmTz3rzr61CxxR62mtdlSnIkdnLyNKrTqToWE+Efp3q+7ocMAw+6QS3hGJ0f2x4L872azOY+qxwhzJBHAsfBH9pV+7I0yLNSxa4GdwLGn5qqriTRdfzFMmkRFoMgREQBERAEREAREQGhfVAvp4RkcbDO4EPBaTyxAKP2ku1tqs7muyyxCfhqMDhBHMOcFOvYCIOi89EIM78jz3ICtr7e2rdRs1aGWmzBpwOgOLWGBUZ+JpYdRzVP2v3irz9olei2x4arWl7RhaSBiDzLQWnUZAvPY3iqLrOknhK5LotgZbtrhji6Cco71t2azuc7G7Kc89e7mte7GTjyndz3qVZbA0QQ48sJM8xktmnrTgnJ8GLUWNTaiuTWvmA0D73/MhQzaenZP0Upa6bnBziIyybv7T5rRovgns9NyrtWbk3x6LantpaXOOya2PsHS2lvBgxHtPVHz8FcVCmGtAC4z2eXZgpGoRBqGR+UTh8s+9dtUMBebqZ7rGenp4bK0v9la7XHFaX/wta31d/wDSz7D1etVb+F/q1vzlR95WoPr2g/hqOHc0BvyXzYqtFapzwu83BQ/jeyTfjBe7VvjFec/0iz3MDmEHQjyVMULq6O2uouyDHuA/KZLT4Qrmsb5C47bu7MNSnaWDeGP8ww+ZHgrdG0rY5MmuTdMsHmx2V+IllZzd2jSIGUukQfBSIspcOvUe8cyGA9jWASO0rXu5uQG71j5BSTKg7TyzA79JX0jij49zlk5XbqxNFmaWtAw1BkMsiHDQc4Wf2WPbStLSfec0tHDE7EBPLQLf2mp47O+R7rZ46HEPNvmuQuS3uplr2iSARnxkkHukHuXj/UFtsUkfQfSZb6XF/J1t83VTF6VKQOVQtDj/ABOp4nnvOferds9EMaGj7+9O5VDdN3vfXs9V1TpKjxUr1DrE9Wm0/wAROIR/EFcTVmq5bZsv4UY+j6iIrjOEREAREQBERAEREAXitVDWlztAJK9qH2stBZZqjxq1rnd7WOc3+4NPcgKZ2/vapaKz3ukNxFjQDLW4QJaDvcciTzG6Fx7hmrZvbZIuusYBL24bQCNXNfRZ0nbBBPY0KqbQwg58PTJRkn2XRa6JXZ6zFxdA1MeGvqupfdAcOqIPM5fVYtlLJhogxm7rdx08lNVazGDrua38xAXtUR2VJM+c1Vzlc9pydssRaS0jNR1zbPOrVw2D0bSC48vwTz9F11qa2uA5hORgOjI8gDrGs+qnLnsTabA0eJ1J3k815uv1NTW2PL/R7X03TXfnNYXr2SdhohrQBuWa0uyRi0b5tGGlUdwY4+AK8c9rzkqCo8ue9+YxPc7Lm4lSmypi0Hmw+Tmj5rRptgDsUhcIiuD/AAOaPFpPp5L3dTWlRJfB4Wjsb1EX8ll2Cpotu3WZtVjmuEhwg/fFRVhqaKZpuyXgweD3rInLU7uc0lrz1QYAblLRoSddNw81vBgAgaDcMgpG12XGRBgzryO5c9e15CzOis0hu57Mwc4zbqD4r6DT66FiSlwz5XWfS7a5OVazH+0b9Sg17XUzo4Fp7xCqplAtcWuOHCSDxkGCMPaFYNC/7O73a7ex0tP9wC5u/ruc+1zS64tEOZg60vyD25b8Wf8AMFHXwzFSRZ9JntlKEl8loezi66TaDagBc8hpxHcHNBGXGCuzUPstdRs9BrHe9DZGsBrQ1rfAZ8yVMLFFYWD0JycpZYREUiIREQBERAEREAREQBYLbZW1ab6bxLXtLT2EQs6IDnritLrOG2S05Ob1KVU5Mqt+EA6B4EAtOsZSqu9qVwMs9olghlQYwBuzh7RymD/MrltlophjhWHVg4gWlzSPAghUv7Qr6o16rG0C80qQIGLMS4tJwznh6rdT2QFKLOpNs5+vaajh/wAjsOgDSQ0DcIHzzWq2iA4OO4g89VgYSD1SZPD05qfsGzdtrYAxrHF5gAkA6OJOW4ACTpLwNZA0LUxksSM70soPMTqaQALGjQNPqFNUKigLNYbVQaGWmi5jm5B2TmOHJ4JE8td6k7JUxLw7E4ywz6ODVkdyJdr8pXPbYWzDZ3je6Gj+YgHylStapAhcZtXRtVV7BTs9Z1NueJtN5a5xyyIGYA9SrNPHdal47KdS9lMn5fCIk0pgjfmvVlqhtelGgMf1S31K1qjKzRDqVRv5mOHqFgFmrP8AcpVXc203HwgL37ZwnBx9nzlMJwmpemWRZKqmrLWkLkLsrVMDelpvpv0Ie0szG8AjMHXvXQ2CovmWnF4Z9ZxOO5Ei+quP2/qhzKLcpJkzwDfqQuhtFUTAU3R2Ls9VjXWphdUj8Tm4QdGw0gStGl/yKXox6vCra8sp267qdWqCnTEk6k5NaBmXOcdGgb10Vku2pYbwsjSZa8h7csM9YMcYOgMZb4IlWndtxUKJBZSDWsHVbrnvqO4uMDM5gDmom8bpNrt1G0AHoqDCAXAjHULg7IHMtbhEnfoF6F1spxweZTXCEsnWtdIB4r6vNNkADgIXpQAREQBERAEREAREQBERAEREBE2vZyz1STWa+pJmH1Khb3MDsI8FhGytjbBZZaOWoLGmQeZBzU4iHckW24bLP/a0f/WyZ8Fv0LKxnuMa2fwtDfRZUQ4YbZZW1WOY8S1wg/Uc1wFt2atNJxwNL27nNzkc26gqxUVdlan2X06iVT4OAuu4a9V4FVpYz4iQW5cBOcrvaVMNAa0QAAAOAGQC9IldaguBdfK15YREVhQRt/XQy008DsnDNruB+i4t2zNsaYDcQ4tc2PMgqxkVU6Yz5Zop1M6lhdHMbPbNupuFSsQXD3WgzB4k7zyXToinCCisIrsslZLdI+ETqvqIpFYREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH//Z" alt="Meenakshi" />
+              <h4>Meenakshi 💖🌍</h4>
+              <p>Founder</p>
+            </div>
+            <div class="card-back">
+              Meenakshi is the spark of Gardening World! Loves code, colors, and creativity 🌈.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRJ5I7b7JmLz6c90p2noSbWb5OVcdn24TY_A&s" alt="Praveena" />
+              <h4>Praveena 🌸</h4>
+              <p>Plant Lover</p>
+            </div>
+            <div class="card-back">
+              Praveena brings the heart and nature vibes to every part of the garden! 🌼
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <h3>🌿 Our Roots</h3>
+      <ul>
+        <li><div><strong>2024:</strong> Idea bloomed like a tiny seed 🌱</div></li>
+        <li><div><strong>2025:</strong> Designed and developed fun learning pages 🖥️</div></li>
+        <li><div><strong>2026:</strong> Added games and a growing community 🌍</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    🌷 Keep Growing With Us | Plantopia &copy; 2025
+  </footer>
+
+</body>
+</html>

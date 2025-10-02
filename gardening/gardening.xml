@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="gardening.xsl"?>
+
+<gardeningTips>
+  <tip>
+    <title>Watering Wisely</title>
+    <image>https://img.freepik.com/free-photo/close-up-watering-plants_23-2148905248.jpg</image>
+    <description>Water plants early in the morning to reduce evaporation. Use deep watering to encourage root growth.</description>
+  </tip>
+  <tip>
+    <title>Healthy Soil Essentials</title>
+    <image>https://img.freepik.com/free-photo/watering-pot-pots-with-tools_23-2147714862.jpg</image>
+    <description>Clear weeds and debris. Test soil pH. Add compost and organic matter.</description>
+  </tip>
+<tip>
+        <title>Prune for Growth</title>
+        <image>https://img.freepik.com/free-photo/close-up-cutting-plant-leaves_23-2148905236.jpg</image>
+        <description>Prune during dormant seasons. Remove dead branches. Use thinning and heading cuts. Use sharp, clean tools.</description>
+    </tip>
+    <tip>
+        <title>Sunlight Mastery</title>
+        <image>https://img.freepik.com/free-photo/closeup-picture-gardener-s-hands-planting-plant_1150-26607.jpg</image>
+        <description>Know light requirements. Place plants accordingly. Use reflective mulch or shade cloth. Rotate potted plants.</description>
+    </tip>
+    <tip>
+        <title>Mulching for Protection</title>
+        <image>https://img.freepik.com/free-photo/woman-operating-heavy-duty-leaf-blower_1153-7322.jpg</image>
+        <description>Use organic or inorganic mulch. Apply 2-4 inch layer. Keep away from plant stems. Regulate soil temperature.</description>
+    </tip>
+    <tip>
+        <title>Composting Made Easy</title>
+        <image>https://img.freepik.com/premium-photo/person-composting-food-waste-backyard-garden-created-with-generative-ai_762026-230.jpg</image>
+        <description>Use a mix of greens and browns. Maintain moisture. Turn pile often. Compost enriches soil and reduces chemical use.</description>
+    </tip>
+</gardeningTips>

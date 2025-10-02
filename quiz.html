@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Gardening Quiz</title>
+    <link href= 'https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' />  
+     
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playwrite+IN:wght@100..400&display=swap');
+        body {
+            background: url(https://img.freepik.com/free-photo/blank-paper-with-flower-petals-leaves-table_23-2148067850.jpg?ga=GA1.1.261114350.1737347447&semt=ais_hybrid&w=740) no-repeat center center/cover;
+            color: white;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .quiz-container {
+            background-color: #b372e1fc;
+            border-radius: 20px;
+            padding: 120px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .options label {
+            display: inline-block;
+            margin: 5px 10px;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background-color: #730e6e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #5e4785;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #5e4785;
+        }
+        .quiz-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 3px solid #7b5ea7;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="quiz-container">
+        <h2>Gardening Quiz</h2>
+        <div id="quiz-content"></div>
+        <button class="submit-btn" onclick="nextQuestion()">Next Question</button>
+        <div class="result" id="result"></div>
+    </div>
+    
+
+    <script>
+         const quizData = [
+            { question: "Which plant requires the most sunlight?", options: ["Cactus", "Fern", "Rose", "Tulip"], answer: "Cactus", image: "cactus.png" },
+            { question: "Which soil type is best for growing vegetables?", options: ["Sandy Soil", "Loamy Soil", "Clay Soil", "Peaty Soil"], answer: "Loamy Soil", image: "soil.png" },
+            { question: "What is the ideal pH range for most plants?", options: ["4-5", "6-7", "8-9", "5-6"], answer: "6-7", image: "ph.png" },
+            { question: "Which fertilizer is rich in nitrogen?", options: ["Urea", "Superphosphate", "Potash", "Compost"], answer: "Urea", image: "fertilizer.png" },
+            { question: "Which plant is known for repelling mosquitoes?", options: ["Lavender", "Basil", "Marigold", "Rosemary"], answer: "Marigold", image: "marigold.png" },
+            { question: "Which vegetable plant requires the most water?", options: ["Tomato", "Potato", "Cabbage", "Lettuce"], answer: "Tomato", image: "tomato.png" },
+            { question: "What is the ideal temperature for seed germination?", options: ["15-20°C", "20-25°C", "25-30°C", "10-15°C"], answer: "20-25°C", image: "temp.png" },
+            { question: "Which plant thrives best in acidic soil?", options: ["Blueberry", "Spinach", "Carrot", "Pumpkin"], answer: "Blueberry", image: "blueberry.png" },
+            { question: "Which herb is commonly used as a natural insect repellent?", options: ["Mint", "Basil", "Thyme", "Rosemary"], answer: "Basil", image: "basil.png" },
+            { question: "Which plant is known to improve air quality indoors?", options: ["Snake Plant", "Bamboo", "Spider Plant", "Aloe Vera"], answer: "Snake Plant", image: "snakeplant.png" }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const quizContent = document.getElementById('quiz-content');
+            const data = quizData[currentQuestion];
+            quizContent.innerHTML = `
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYF03jUbYRTTcHggOpkxOnMeL5c198qBOnyA&s" class="quiz-image" alt="${data.question}">
+                <div class="question">${data.question}</div>
+                <div class="options">
+                    ${data.options.map(option => `<label><input type="radio" name="q${currentQuestion}" value="${option}"> ${option}</label>`).join('')}
+                </div>`;
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+            if (selectedOption && selectedOption.value === quizData[currentQuestion].answer) {
+                score++;
+            }
+            currentQuestion++;
+
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz-content').innerHTML = '';
+                document.getElementById('result').innerText = `Your Score: ${score}/${quizData.length}`;
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
